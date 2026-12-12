@@ -1,8 +1,11 @@
 package com.example.backend.controller;
 
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.backend.entity.Notice;
@@ -19,5 +22,14 @@ public class NoticeController {
   @GetMapping("/notices")
   public List<Notice> getNotices() {
     return noticeService.getAllNotices();
+  }
+
+  @GetMapping("/notices/{id}")
+  public ResponseEntity<Notice> getNotice(@PathVariable Integer id) {
+    Optional<Notice> notice = noticeService.getNoticeById(id);
+    if (notice.isPresent()) {
+      return ResponseEntity.ok(notice.get());
+    }
+    return ResponseEntity.notFound().build();
   }
 }
