@@ -16,6 +16,6 @@ public class NoticeService {
   }
 
   public List<Notice> getAllNotices() {
-    return noticeRepository.findAll();
+    return noticeRepository.findAllByOrderByCreatedAtDesc();
   }
 }
