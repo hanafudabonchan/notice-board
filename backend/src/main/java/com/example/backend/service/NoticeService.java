@@ -1,6 +1,7 @@
 package com.example.backend.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -17,5 +18,9 @@ public class NoticeService {
 
   public List<Notice> getAllNotices() {
     return noticeRepository.findAllByOrderByCreatedAtDesc();
+  }
+
+  public Optional<Notice> getNoticeById(Integer id) {
+    return noticeRepository.findById(id);
   }
 }
