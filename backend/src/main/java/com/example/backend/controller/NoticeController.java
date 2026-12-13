@@ -1,10 +1,12 @@
 package com.example.backend.controller;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -51,5 +53,13 @@ public class NoticeController {
       return ResponseEntity.ok(notice.get());
     }
     return ResponseEntity.notFound().build();
+  }
+
+  @DeleteMapping("/notices/{id}")
+  public ResponseEntity<Map<String, String>> deleteNotice(@PathVariable Integer id) {
+    if (!noticeService.deleteNotice(id)) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(Map.of("result", "success", "message", "お知らせを削除しました"));
   }
 }
