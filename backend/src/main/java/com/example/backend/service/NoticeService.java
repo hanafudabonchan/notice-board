@@ -23,4 +23,11 @@ public class NoticeService {
   public Optional<Notice> getNoticeById(Integer id) {
     return noticeRepository.findById(id);
   }
+
+  public Notice createNotice(String title, String body) {
+    Notice notice = new Notice();
+    notice.setTitle(title);
+    notice.setBody(body);
+    return noticeRepository.save(notice);
+  }
 }
