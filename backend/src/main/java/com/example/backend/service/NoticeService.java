@@ -41,4 +41,12 @@ public class NoticeService {
     notice.setBody(body);
     return Optional.of(noticeRepository.save(notice));
   }
+
+  public boolean deleteNotice(Integer id) {
+    if (!noticeRepository.existsById(id)) {
+      return false;
+    }
+    noticeRepository.deleteById(id);
+    return true;
+  }
 }
