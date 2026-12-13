@@ -30,4 +30,15 @@ public class NoticeService {
     notice.setBody(body);
     return noticeRepository.save(notice);
   }
+
+  public Optional<Notice> updateNotice(Integer id, String title, String body) {
+    Optional<Notice> found = noticeRepository.findById(id);
+    if (found.isEmpty()) {
+      return Optional.empty();
+    }
+    Notice notice = found.get();
+    notice.setTitle(title);
+    notice.setBody(body);
+    return Optional.of(noticeRepository.save(notice));
+  }
 }
