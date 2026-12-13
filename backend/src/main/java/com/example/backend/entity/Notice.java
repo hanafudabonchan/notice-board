@@ -6,6 +6,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
 import java.time.LocalDateTime;
 
 @Entity
@@ -24,9 +26,10 @@ public class Notice {
   private String body;
 
   @Column(name = "created_at", insertable = false, updatable = false)
+  @Generated(event = EventType.INSERT)
   private LocalDateTime createdAt;
 
-  // 項目はprivateなので、外のファイル(controllerなど)から触接読めない。よって、読むための窓口としてgetterを用意します。
+  // 項目はprivateなので、外のファイル(controllerなど)から直接読めない。よって、読むための窓口としてgetterを用意します。
   public Integer getNoticeId() {
     return noticeId;
   }
