@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 function NoticeListPage() {
   const [notices, setNotices] = useState([]);
@@ -11,6 +12,7 @@ function NoticeListPage() {
   return (
     <>
       <h1>お知らせ一覧</h1>
+      <Link to="/new">お知らせ投稿</Link>
       {notices.map((notice) => (
         <div key={notice.noticeId}>
           <h2>{notice.title}</h2>
