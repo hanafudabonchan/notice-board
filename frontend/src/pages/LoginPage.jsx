@@ -1,5 +1,28 @@
+import { useState } from "react";
+
 function LoginPage() {
-  return <h1>ログイン</h1>;
+  const [loginId, setLoginId] = useState("");
+  const [password, setPassword] = useState("");
+  return (
+    <>
+      <h1>ログイン</h1>
+      <label>
+        ログインID
+        <input value={loginId} onChange={(e) => setLoginId(e.target.value)} />
+      </label>
+      <label>
+        パスワード
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+      </label>
+      <div>
+        <button type="button">ログイン</button>
+      </div>
+    </>
+  );
 }
 
 export default LoginPage;
