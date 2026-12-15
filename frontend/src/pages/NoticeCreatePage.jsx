@@ -10,10 +10,12 @@ function NoticeCreatePage() {
       <h1>お知らせ投稿</h1>
       <label>
         タイトル
+        <br />
         <input value={title} onChange={(e) => setTitle(e.target.value)} />
       </label>
       <label>
         本文
+        <br />
         <textarea value={body} onChange={(e) => setBody(e.target.value)} />
       </label>
       <div>

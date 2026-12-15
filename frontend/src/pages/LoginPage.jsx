@@ -8,10 +8,12 @@ function LoginPage() {
       <h1>ログイン</h1>
       <label>
         ログインID
+        <br />
         <input value={loginId} onChange={(e) => setLoginId(e.target.value)} />
       </label>
       <label>
         パスワード
+        <br />
         <input
           type="password"
           value={password}
