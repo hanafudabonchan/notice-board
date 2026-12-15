@@ -9,6 +9,14 @@ function NoticeListPage() {
       .then((response) => response.json())
       .then((data) => setNotices(data));
   }, []);
+  const handleDelete = async (id) => {
+    const response = await fetch(`/api/notices/${id}`, {
+      method: "Delete",
+    });
+    if (response.status === 200) {
+      setNotices(notices.filter((notice) => notice.noticeId !== id));
+    }
+  };
   return (
     <>
       <h1>お知らせ一覧</h1>
@@ -18,6 +26,10 @@ function NoticeListPage() {
           <h2>{notice.title}</h2>
           <p>{notice.body}</p>
           <p>投稿日：{notice.createdAt.slice(0, 10)}</p>
+          <Link to={`/edit/${notice.noticeId}`}>編集</Link>
+          <button type="button" onClick={() => handleDelete(notice.noticeId)}>
+            削除
+          </button>
         </div>
       ))}
     </>
