@@ -1,9 +1,31 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
 
 function NoticeEditPage() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetch(`/api/notices/${id}`)
+      .then((response) => response.json())
+      .then((data) => {
+        setTitle(data.title);
+        setBody(data.body);
+      });
+  }, [id]);
+
+  const handleUpdate = async () => {
+    const response = await fetch(`/api/notices/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, body }),
+    });
+    if (response.status === 200) {
+      navigate("/list");
+    }
+  };
   return (
     <>
       <h1>お知らせ編集</h1>
@@ -18,7 +40,9 @@ function NoticeEditPage() {
         <textarea value={body} onChange={(e) => setBody(e.target.value)} />
       </label>
       <div>
-        <button type="button">更新</button>
+        <button type="button" onClick={handleUpdate}>
+          更新
+        </button>
       </div>
       <Link to="/list">一覧に戻る</Link>
     </>
