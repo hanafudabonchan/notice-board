@@ -3,9 +3,7 @@ import { useState } from "react";
 function LoginPage() {
   const [loginId, setLoginId] = useState("");
   const [password, setPassword] = useState("");
-  const handleLogin = () => {
-    console.log(loginId, password);
-  };
+  const handleLogin = () => {};
   return (
     <>
       <h1>ログイン</h1>
