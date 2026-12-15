@@ -1,9 +1,20 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 function NoticeCreatePage() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const navigate = useNavigate();
+  const handleSubmit = async () => {
+    const response = await fetch("/api/notices", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, body }),
+    });
+    if (response.status === 201) {
+      navigate("/list");
+    }
+  };
 
   return (
     <>
@@ -19,7 +30,9 @@ function NoticeCreatePage() {
         <textarea value={body} onChange={(e) => setBody(e.target.value)} />
       </label>
       <div>
-        <button type="button">投稿</button>
+        <button type="button" onClick={handleSubmit}>
+          投稿
+        </button>
       </div>
       <Link to="/list">一覧に戻る</Link>
     </>
