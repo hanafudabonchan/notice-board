@@ -13,6 +13,8 @@ function LoginPage() {
       body: JSON.stringify({ loginId, password }),
     });
     if (response.status === 200) {
+      const data = await response.json();
+      localStorage.setItem("role", data.role);
       navigate("/list");
     }
     if (response.status === 401) {
