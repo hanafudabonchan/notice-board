@@ -34,7 +34,10 @@ public class NoticeController {
   }
 
   @GetMapping("/notices/{id}")
-  public ResponseEntity<Notice> getNotice(@PathVariable Integer id) {
+  public ResponseEntity<Notice> getNotice(@PathVariable Integer id, HttpSession session) {
+    if (!isLoggedIn(session)) {
+      return ResponseEntity.status(401).build();
+    }
     Optional<Notice> notice = noticeService.getNoticeById(id);
     if (notice.isPresent()) {
       return ResponseEntity.ok(notice.get());
