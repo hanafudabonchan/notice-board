@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router";
 function NoticeCreatePage() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const [message, setMessage] = useState("");
   const navigate = useNavigate();
   const role = localStorage.getItem("role");
 
@@ -13,6 +14,10 @@ function NoticeCreatePage() {
     }
   }, [role, navigate]);
   const handleSubmit = async () => {
+    if (title.trim() === "" || body.trim() === "") {
+      setMessage("タイトルと本文を入力してください");
+      return;
+    }
     const response = await fetch("/api/notices", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -36,6 +41,7 @@ function NoticeCreatePage() {
         <br />
         <textarea value={body} onChange={(e) => setBody(e.target.value)} />
       </label>
+      {message && <p role="alert">{message}</p>}
       <div>
         <button type="button" onClick={handleSubmit}>
           投稿
