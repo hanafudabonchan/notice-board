@@ -33,4 +33,10 @@ public class LoginController {
     return ResponseEntity.ok(
         Map.of("result", "success", "message", "ログインしました", "role", user.get().getRole()));
   }
+
+  @PostMapping("/logout")
+  public ResponseEntity<Map<String, String>> logout(HttpSession session) {
+    session.invalidate();
+    return ResponseEntity.ok(Map.of("result", "success", "message", "ログアウトしました"));
+  }
 }
