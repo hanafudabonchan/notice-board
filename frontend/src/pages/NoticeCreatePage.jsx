@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 
 function NoticeCreatePage() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const navigate = useNavigate();
+  const role = localStorage.getItem("role");
+
+  useEffect(() => {
+    if (role !== "ADMIN") {
+      navigate("/list");
+    }
+  }, [role, navigate]);
   const handleSubmit = async () => {
     const response = await fetch("/api/notices", {
       method: "POST",
