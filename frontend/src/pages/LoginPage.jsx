@@ -1,9 +1,24 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 function LoginPage() {
   const [loginId, setLoginId] = useState("");
   const [password, setPassword] = useState("");
-  const handleLogin = () => {};
+  const navigate = useNavigate();
+  const [errorMessage, setErrorMessage] = useState("");
+  const handleLogin = async () => {
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ loginId, password }),
+    });
+    if (response.status === 200) {
+      navigate("/list");
+    }
+    if (response.status === 401) {
+      setErrorMessage("ログインIDまたはパスワードが違います ");
+    }
+  };
   return (
     <>
       <h1>ログイン</h1>
@@ -21,6 +36,7 @@ function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
         />
       </label>
+      <p>{errorMessage}</p>
       <div>
         <button type="button" onClick={handleLogin}>
           ログイン
