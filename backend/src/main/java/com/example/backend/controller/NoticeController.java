@@ -3,6 +3,7 @@ package com.example.backend.controller;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import jakarta.servlet.http.HttpSession;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,8 +28,11 @@ public class NoticeController {
   }
 
   @GetMapping("/notices")
-  public List<Notice> getNotices() {
-    return noticeService.getAllNotices();
+  public ResponseEntity<List<Notice>> getNotices(HttpSession session) {
+    if (!isLoggedIn(session)) {
+      return ResponseEntity.status(401).build();
+    }
+    return ResponseEntity.ok(noticeService.getAllNotices());
   }
 
   @GetMapping("/notices/{id}")
@@ -61,5 +65,13 @@ public class NoticeController {
       return ResponseEntity.notFound().build();
     }
     return ResponseEntity.ok(Map.of("result", "success", "message", "お知らせを削除しました"));
+  }
+
+  private boolean isLoggedIn(HttpSession session) {
+    return session.getAttribute("userId") != null;
+  }
+
+  private boolean isAdmin(HttpSession session) {
+    return "ADMIN".equals(session.getAttribute("role"));
   }
 }
