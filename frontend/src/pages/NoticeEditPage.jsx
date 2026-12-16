@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router";
 function NoticeEditPage() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const [message, setMessage] = useState("");
   const { id } = useParams();
   const navigate = useNavigate();
   const role = localStorage.getItem("role");
@@ -24,6 +25,10 @@ function NoticeEditPage() {
   }, [role, navigate]);
 
   const handleUpdate = async () => {
+    if (title.trim() === "" || body.trim() === "") {
+      setMessage("タイトルと本文を入力してください");
+      return;
+    }
     const response = await fetch(`/api/notices/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -46,6 +51,7 @@ function NoticeEditPage() {
         <br />
         <textarea value={body} onChange={(e) => setBody(e.target.value)} />
       </label>
+      {message && <p role="alert">{message}</p>}
       <div>
         <button type="button" onClick={handleUpdate}>
           更新
