@@ -6,6 +6,7 @@ function NoticeEditPage() {
   const [body, setBody] = useState("");
   const { id } = useParams();
   const navigate = useNavigate();
+  const role = localStorage.getItem("role");
 
   useEffect(() => {
     fetch(`/api/notices/${id}`)
@@ -15,6 +16,12 @@ function NoticeEditPage() {
         setBody(data.body);
       });
   }, [id]);
+
+  useEffect(() => {
+    if (role !== "ADMIN") {
+      navigate("/list");
+    }
+  }, [role, navigate]);
 
   const handleUpdate = async () => {
     const response = await fetch(`/api/notices/${id}`, {
