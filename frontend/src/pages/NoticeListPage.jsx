@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 function NoticeListPage() {
   const [notices, setNotices] = useState([]);
+  const role = localStorage.getItem("role");
 
   useEffect(() => {
     fetch("/api/notices")
@@ -11,7 +12,7 @@ function NoticeListPage() {
   }, []);
   const handleDelete = async (id) => {
     const response = await fetch(`/api/notices/${id}`, {
-      method: "Delete",
+      method: "DELETE",
     });
     if (response.status === 200) {
       setNotices(notices.filter((notice) => notice.noticeId !== id));
@@ -20,16 +21,23 @@ function NoticeListPage() {
   return (
     <>
       <h1>お知らせ一覧</h1>
-      <Link to="/new">お知らせ投稿</Link>
+      {role === "ADMIN" && <Link to="/new">お知らせ投稿</Link>}{" "}
       {notices.map((notice) => (
         <div key={notice.noticeId}>
           <h2>{notice.title}</h2>
           <p>{notice.body}</p>
           <p>投稿日：{notice.createdAt.slice(0, 10)}</p>
-          <Link to={`/edit/${notice.noticeId}`}>編集</Link>
-          <button type="button" onClick={() => handleDelete(notice.noticeId)}>
-            削除
-          </button>
+          {role === "ADMIN" && (
+            <>
+              <Link to={`/edit/${notice.noticeId}`}>編集</Link>
+              <button
+                type="button"
+                onClick={() => handleDelete(notice.noticeId)}
+              >
+                削除
+              </button>
+            </>
+          )}
         </div>
       ))}
     </>
