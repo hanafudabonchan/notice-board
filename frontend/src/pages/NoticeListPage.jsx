@@ -38,7 +38,7 @@ function NoticeListPage() {
       </button>
       {role === "ADMIN" && <Link to="/new">お知らせ投稿</Link>}{" "}
       {notices.map((notice) => (
-        <div key={notice.noticeId}>
+        <div key={notice.noticeId} className="notice">
           <h2>{notice.title}</h2>
           <p>{notice.body}</p>
           <p>投稿日：{notice.createdAt.slice(0, 10)}</p>
